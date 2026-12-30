@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>密码学科普 Cryptography · 从凯撒密文到量子安全时代</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <span class="brand">CRYPTOGRAPHY · 密码学科普百科</span>
+      <div class="nav-links">
+        <a href="#pillars">三大基石</a>
+        <a href="#lab">加解密实验室</a>
+        <a href="#history">密码学简史</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 顶部英雄区 -->
+  <header class="hero">
+    <div class="hero-content">
+      <span class="badge">INFORMATION SECURITY · 信息安全基石</span>
+      <h1>密码学：守护数字世界的数学艺术</h1>
+      <p>从古罗马战场的羊皮卷密信，到如今每秒数亿次的银行转账与量子计算防御，探索人类如何用数学保护机密、验证身份与建立信任。</p>
+      <a href="#lab" class="btn-primary">打开密码学交互实验室 ↓</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 模块一：IBM Think 风格 · 现代密码学三大核心支柱 -->
+    <section id="pillars" class="section">
+      <div class="section-header">
+        <span class="kicker">01 · CORE PILLARS</span>
+        <h2>现代密码学的三大技术基石</h2>
+        <p>无论是 HTTPS 网页浏览、微信聊天还是数字支付，底层都由以下三种核心密码技术协同驱动。</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🔑</div>
+          <h3>对称加密（Symmetric）</h3>
+          <p><strong>加密与解密使用同一把密钥</strong>（如主流的 <strong>AES</strong> 算法）。速度极快，适合加密海量文件与网络流量，但通信双方必须提前安全地共享这把密钥。</p>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-icon">🔐</div>
+          <h3>非对称加密（Asymmetric）</h3>
+          <p><strong>使用“公钥加密、私钥解密”</strong>（如 RSA、ECC）。公钥可以公开给所有人用来给你发送密信，但只有掌握私钥的你才能解开，彻底解决了密钥分发难题。</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🧬</div>
+          <h3>哈希函数（Hashing）</h3>
+          <p><strong>单向不可逆的“数字指纹”</strong>（如 SHA-256）。无论输入一首诗还是一部电影，都会生成固定长度的摘要；只要改动一个标点，输出就会面目全非（雪崩效应）。</p>
+        </div>
+      </div>
+
+      <!-- 柯克霍夫黄金法则提示框 -->
+      <div class="principle-banner">
+        <strong>📜 密码学第一黄金法则（Kerckhoffs 原则）：</strong>
+        一个密码系统的安全性，应当完全取决于<strong>密钥的保密性</strong>，而不能依赖“隐藏加密算法本身”。公开接受全球数学家检验的标准算法（如 AES）远比“自研神秘算法”更安全。
+      </div>
+    </section>
+
+    <!-- 模块二：CodePen 风格 · 交互式密码学实验室 -->
+    <section id="lab" class="section">
+      <div class="section-header">
+        <span class="kicker">02 · INTERACTIVE CRYPTO LAB</span>
+        <h2>密码学在线加解密工坊</h2>
+        <p>切换不同时代的密码算法，亲手体验古典置换密码与现代单向哈希的运行机制。</p>
+      </div>
+
+      <div class="lab-container">
+        <!-- 算法切换标签 -->
+        <div class="tabs">
+          <button class="tab-btn active" data-mode="caesar">🏛️ 凯撒移位密码（公元前100年）</button>
+          <button class="tab-btn" data-mode="vigenere">🗝️ 维吉尼亚多表密码（16世纪）</button>
+          <button class="tab-btn" data-mode="sha256">🛡️ SHA-256 数字指纹（现代标准）</button>
+        </div>
+
+        <div class="lab-body">
+          <!-- 动态密钥控制区 -->
+          <div id="controlCaesar" class="control-row">
+            <label for="caesarShift">偏移位数（Shift Key，1 ~ 25）：</label>
+            <input type="number" id="caesarShift" value="3" min="1" max="25">
+            <span class="desc-inline">凯撒大帝经典用法为向后移动 3 位（A → D）</span>
+          </div>
+
+          <div id="controlVigenere" class="control-row hidden">
+            <label for="vigenereKey">英文密钥词（Keyword）：</label>
+            <input type="text" id="vigenereKey" value="TURING" maxlength="20" placeholder="输入英文字母密钥...">
+            <span class="desc-inline">密钥字母循环叠加，打破单一字母频率统计</span>
+          </div>
+
+          <div id="controlSha256" class="control-row hidden">
+            <span class="desc-inline">💡 SHA-256 为单向哈希算法，无需密钥且<strong>不可逆向解密</strong>，常用于密码存储与区块链校验。</span>
+          </div>
+
+          <!-- 输入输出双栏 -->
+          <div class="io-grid">
+            <div class="io-box">
+              <label for="inputText">输入原文（Plaintext）：</label>
+              <textarea id="inputText" rows="4" placeholder="输入要处理的英文或数字...">ATTACK AT DAWN 2027</textarea>
+            </div>
+            <div class="io-box">
+              <label id="outputLabel" for="outputText">输出结果（Ciphertext）：</label>
+              <textarea id="outputText" rows="4" readonly></textarea>
+            </div>
+          </div>
+
+          <!-- 操作按钮 -->
+          <div id="actionButtons" class="btn-row">
+            <button id="btnEncrypt" class="btn-action">🔒 执行加密（Encrypt）</button>
+            <button id="btnDecrypt" class="btn-secondary">🔓 执行解密（Decrypt）</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块三：Red Hat《密码学简史》演进时间线 -->
+    <section id="history" class="section">
+      <div class="section-header">
+        <span class="kicker">03 · BRIEF HISTORY</span>
+        <h2>密码学简史：四千年攻防演进</h2>
+        <p>一部密码学发展史，就是人类不断设计更精密锁具与破解锁具的智慧博弈史。</p>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <span class="tl-era">公元前 1900 年 · 古代文明萌芽</span>
+          <h3>古埃及墓穴铭文与古代隐写</h3>
+          <p>最早的密码雏形出现在埃及贵族 Khnumhotep II 墓穴铭文中，抄写员用非常规象形符号替换常见文字；古印度治国经典《政事论》也记载了通过“隐秘写作”向间谍传递指令。</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <span class="tl-era">公元前 100 年 · 单表置换密码</span>
+          <h3>凯撒密码（Caesar Cipher）</h3>
+          <p>凯撒大帝将字母表固定向后偏移 3 位向军团将领传令。由于每个字母映射关系固定，现代人只需统计文章中各字母出现的频率（如英文字母 E 出现最多）即可瞬间破译。</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <span class="tl-era">16 世纪 · 引入“加密密钥”概念</span>
+          <h3>维吉尼亚密码（Vigenère Cipher）</h3>
+          <p>首个真正引入循环密钥词的密码系统，通过模 26 加法让同一个明文字母在不同位置变成不同的密文字母，曾被称为“不可破译的密码”，直到 19 世纪才被重合指数法攻破。</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <span class="tl-era">20 世纪初至二战 · 机械转子时代</span>
+          <h3>Hebern 转子机与德军 Enigma 密码机</h3>
+          <p>每按下一个键盘字母，内部多个齿轮转子便按不同速度旋转，动态改变替换表，拥有天文数字般的初始组合；最终由波兰数学家与英国图灵团队成功破译。</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <span class="tl-era">1970s – 2000s · 现代计算机加密标准</span>
+          <h3>从 IBM Lucifer、DES 到 AES 标准</h3>
+          <p>随着商业数据保护需求爆发，IBM 研发的 Lucifer 演变为国家标准 DES；当算力提升使 56 位密钥不再安全后，NIST 于 2000 年确立 <strong>Rijndael 算法为高级加密标准（AES）</strong>，沿用至今。</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <span class="tl-era">面向未来 · 量子计算时代新防线</span>
+          <h3>后量子密码学（Post-Quantum Cryptography）</h3>
+          <p>未来的大型量子计算机可能破解现有的 RSA 与椭圆曲线公钥体系。全球密码学界与 NIST 正在全面推进抗量子格密码等新一代标准，守护未来数十年的数字安全。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块四：延伸阅读参考来源 -->
+    <section class="section">
+      <div class="section-header">
+        <span class="kicker">04 · REFERENCES</span>
+        <h2>权威延伸阅读与参考来源</h2>
+      </div>
+      <div class="ref-grid">
+        <a href="https://www.redhat.com/zh-cn/blog/brief-history-cryptography" target="_blank" rel="noopener noreferrer" class="ref-card">
+          <h4>📕 Red Hat 博客：《密码学简史》</h4>
+          <p>Huzaifa Sidhpurwala 撰 · 完整回顾从古埃及铭文、Enigma 到 AES 与后量子密码的演进</p>
+        </a>
+        <a href="https://www.ibm.com/cn-zh/think/topics/cryptography" target="_blank" rel="noopener noreferrer" class="ref-card">
+          <h4>📘 IBM Think：《什么是密码学？》</h4>
+          <p>系统解析对称加密、公钥基础设施（PKI）、哈希函数与企业数据安全应用</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚（设计者 Alan Chen 鼠标悬停变色并链接至 chenmujun.cn） -->
+  <footer class="footer">
+    <p>© 2027 密码学科普百科 · 设计者：<a href="http://chenmujun.cn" target="_blank" rel="noopener noreferrer">Alan Chen</a></p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
